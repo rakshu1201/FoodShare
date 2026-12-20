@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Check Status - FoodShare</title>
+    <style>
+        body { font-family: Arial; background: #f4f8f1; margin: 0; text-align: center; }
+        .header { background: white; padding: 15px; text-align: left; box-shadow: 0 2px 5px #ccc; }
+        .header a { text-decoration: none; color: #287a3c; font-weight: bold; font-size: 18px; }
+        .container { width: 85%; max-width: 550px; margin: 30px auto; background: white; padding: 30px; border-radius: 15px; }
+        h1 { color: #287a3c; }
+        input { width: 90%; padding: 12px; margin: 10px 0; border: 1px solid #ccc; border-radius: 6px; font-size: 16px; }
+        button { background: #287a3c; color: white; padding: 12px 25px; border: none; border-radius: 6px; cursor: pointer; font-size: 16px; }
+        .card { background: #e1f3df; padding: 15px; margin-top: 15px; border-radius: 10px; text-align: left; }
+        .status { background: #ff9800; color: white; padding: 4px 10px; border-radius: 10px; font-size: 13px; }
+    </style>
+</head>
+<body>
+
+<div class="header">
+    <a href="website.html">← Back to Home</a>
+</div>
+
+<div class="container">
+    <h1>Check Status 📦</h1>
+    <p>Enter your Contact Number to check your donation status.</p>
+
+    <input type="tel" id="phone" placeholder="Enter Contact Number">
+    <br><br>
+    <button onclick="checkStatus()">Check Status</button>
+    <div id="result"></div>
+</div>
+
+<script>
+function checkStatus() {
+    let phone = document.getElementById("phone").value.trim();
+    let result = document.getElementById("result");
+
+    if (!phone) {
+        result.innerHTML = "<p>Please enter your Contact Number.</p>";
+        return;
+    }
+
+    let donated = JSON.parse(localStorage.getItem("donatedFoods") || "[]");
+    let found = donated.filter(f => f.contact == phone);
+
+    if (found.length === 0) {
+        result.innerHTML = "<p>No donation found for this number.</p>";
+    } else {
+        result.innerHTML = "<h3>Your Donations 🎉</h3>";
+        found.forEach(food => {
+            result.innerHTML += `
+                <div class="card">
+                    <h3>${food.food} <span class="status">Available</span></h3>
+                    <p>Quantity: ${food.qty}</p>
+                    <p>Location: ${food.location}</p>
+                    <p>Contact: ${food.contact}</p>
+                </div>
+            `;
+        });
+    }
+}
+</script>
+
+</body>
+</html>

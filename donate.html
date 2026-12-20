@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Donate Food - FoodShare</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;700;900&display=swap" rel="stylesheet">
+    <style>
+        body { background: #fff7e6; font-family: 'Poppins', sans-serif; margin: 0; text-align: center; }
+        .header { background: #edfeef; padding: 18px 60px; text-align: left; box-shadow:0 5px 20px rgba(0,0,0,0.05); }
+        .header a { text-decoration: none; color: #168044; font-weight: bold; font-size:16px; }
+        .form-box { background: white; max-width: 450px; margin: 30px auto; padding: 30px; border-radius: 20px; box-shadow:0 20px 40px rgba(0,0,0,0.1); }
+        h1 { color: #168044; margin-bottom:5px; }
+        input { width: 90%; padding: 14px; margin: 10px; border: 1px solid #ccc; border-radius: 10px; font-family:'Poppins'; font-size:15px; }
+        button { background: #2e9e4f; color: white; padding: 14px 25px; border: none; border-radius: 50px; font-size: 17px; cursor: pointer; width: 95%; font-weight:bold; box-shadow:0 10px 25px rgba(46,158,79,0.3); }
+        #success { display: none; color: #168044; font-size: 18px; font-weight: bold; margin-top: 20px; background:#edfeef; padding:15px; border-radius:10px; }
+    </style>
+</head>
+<body>
+<div class="header"><a href="website.html">← Back to Home</a></div>
+<div class="form-box">
+    <h1>Donate Food ❤️</h1>
+    <p>Share food with people in need.</p>
+    <form onsubmit="saveDonation(event)">
+        <input type="text" id="name" placeholder="Your Name" required>
+        <input type="text" id="food" placeholder="Food Name" required>
+        <input type="number" id="qty" placeholder="Quantity" min="1" required>
+        <input type="text" id="location" placeholder="Location" required>
+        <input type="tel" id="contact" placeholder="Contact Number" required>
+        <button type="submit">Submit Donation</button>
+    </form>
+    <p id="success">🎉 Thank You! Your donation has been saved successfully!</p>
+    <p><a href="check_status.html" style="color:#ff6b00; font-weight:bold; text-decoration:none;">Check Status →</a></p>
+    <p><a href="website.html" style="color:#666; text-decoration:none;">Check Status on Home Page</a></p>
+</div>
+
+<script>
+function saveDonation(event) {
+    event.preventDefault();
+    let name = document.getElementById("name").value;
+    let food = document.getElementById("food").value;
+    let qty = document.getElementById("qty").value;
+    let location = document.getElementById("location").value;
+    let contact = document.getElementById("contact").value;
+
+    let newFood = { name: name, food: food, qty: qty, location: location, contact: contact };
+
+    // 1. Find Food page ge
+    let oldList = JSON.parse(localStorage.getItem("donatedFoods") || "[]");
+    oldList.push(newFood);
+    localStorage.setItem("donatedFoods", JSON.stringify(oldList));
+
+    // 2. Check Status ge - phone number inda save
+    localStorage.setItem(contact, name + " | " + food + " | Qty: " + qty + " | Pending");
+
+    document.getElementById("success").style.display = "block";
+    document.querySelector("form").reset();
+}
+</script>
+</body>
+</html>

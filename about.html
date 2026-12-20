@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>About Us | FoodShare</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #fae7e1;
+    color: #333;
+}
+
+/* NAVBAR */
+nav {
+    background: rgb(236, 252, 233);
+    padding: 10px 6%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    box-shadow: 0 3px 12px #00000012;
+    font-weight: bold;
+}
+
+.logo {
+    font-size: 35px;
+    color: black;
+    font-weight: bold;
+}
+
+nav a {
+    color: black;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 18px;
+}
+
+/* HERO */
+.hero {
+    min-height: 480px;
+    display: flex;
+    align-items: center;
+    padding: 60px 9%;
+    background:
+    linear-gradient(90deg,rgba(0,40,20,.85),rgba(0,40,20,.2)),
+    url("https://images.unsplash.com/photo-1547592180-85f173990554?w=1600")
+    center/cover;
+    color: white;
+}
+
+.hero-content {
+    max-width: 650px;
+}
+
+.hero h1 {
+    font-size: 55px;
+    margin-bottom: 18px;
+}
+
+.hero p {
+    font-size: 19px;
+    line-height: 1.8;
+}
+
+.btn {
+    display: inline-block;
+    margin-top: 25px;
+    background: #b8eea6;
+    color: #145c31;
+    padding: 14px 30px;
+    text-decoration: none;
+    border-radius: 30px;
+    font-weight: bold;
+}
+
+/* COMMON */
+.container {
+    max-width: 1150px;
+    margin: auto;
+    padding: 65px 20px;
+}
+
+.heading {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.heading h2 {
+    color: #176b3a;
+    font-size: 35px;
+    margin-bottom: 10px;
+}
+
+.heading p {
+    color: #666;
+}
+
+/* ABOUT */
+.about {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 40px;
+}
+
+.about img {
+    width: 100%;
+    height: 370px;
+    object-fit: cover;
+    border-radius: 20px;
+}
+
+.about h2 {
+    color: #176b3a;
+    font-size: 37px;
+    margin-bottom: 18px;
+}
+
+.about p {
+    color: #555;
+    line-height: 1.9;
+    margin-bottom: 14px;
+    font-size:20px;
+}
+
+/* MISSION */
+.cards {
+    display: grid;
+    grid-template-columns: repeat(2,1fr);
+    gap: 25px;
+}
+
+.card {
+    background: white;
+    padding: 35px;
+    text-align: center;
+    border-radius: 18px;
+    box-shadow: 0 5px 20px #0001;
+    transition: .3s;
+}
+
+.card:hover {
+    transform: translateY(-8px);
+}
+
+.icon {
+    font-size: 48px;
+}
+
+.card h3 {
+    color: #176b3a;
+    font-size: 30px;
+    margin: 15px 0;
+}
+
+.card p {
+    color: #666;
+    line-height: 1.8;
+}
+
+/* HOW IT WORKS */
+.works {
+    background: #e6f3e2;
+    padding: 65px 20px;
+}
+
+.work-grid {
+    max-width: 1150px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 25px;
+}
+
+.work-card {
+    background: white;
+    border-radius: 18px;
+    overflow: hidden;
+    text-align: center;
+    box-shadow: 0 5px 20px #0001;
+}
+
+.work-card img {
+    width: 100%;
+    height: 230px;
+    object-fit: cover;
+}
+
+.work-card h3 {
+    color: #176b3a;
+    margin: 18px 0 8px;
+}
+
+.work-card p {
+    color: #666;
+    padding: 0 20px 25px;
+    line-height: 1.7;
+}
+
+/* WHY CHOOSE */
+.why-grid {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 22px;
+}
+
+.why-card {
+    background:white;
+    padding: 28px 18px;
+    border-radius: 15px;
+    text-align: center;
+    box-shadow: 0 5px 18px hsl(240, 9%, 98%) ;
+}
+
+.why-card span {
+    font-size: 40px;
+}
+
+.why-card h3 {
+    color: black;
+    margin: 13px 0;
+}
+
+/* GOAL */
+.goal {
+    background: linear-gradient(120deg,);
+    text-align: center;
+    color: #176b3a;
+    padding:25px 20px;
+    margin :0 ;
+}
+
+.goal h2 {
+    font-size: 50px;
+    margin-bottom: 30px;
+}
+
+.goal p {
+    max-width: 750px;
+    margin: auto;
+    font-size: 22px;
+    line-height: 1.8;
+    color:#222
+}
+
+/* FOOTER */
+footer {
+    background: #f1f2fc;
+    text-align: center;
+    color: black;
+    padding: 5px 5px;
+    line-height: 2;
+}
+
+@media(max-width:768px) {
+    nav {
+        justify-content: center;
+        gap: 15px;
+    }
+
+    nav a {
+        margin: 5px;
+    }
+
+    .hero h1 {
+        font-size: 37px;
+    }
+
+    .about,
+    .cards,
+    .work-grid,
+    .why-grid {
+        grid-template-columns: 1fr;
+    }
+}
+nav a {
+    color: #222;
+    text-decoration: none;
+    padding: 10px 15px;
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+nav a:hover {
+    color: #fc7c0b !important;
+    background-color: #e1f3df;
+    border-radius: 3px;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav>
+    <div class="logo"> 🍲 FoodShare</div>
+
+    <div>
+        <a href="website.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="services.html">Services</a>
+        <a href="contact.html">Contact Us</a>
+    </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+    <div class="hero-content">
+        <h1><u> About Share </u></h1>
+
+        <p>
+            Share Food, Spread Happiness.
+            We believe that every meal has value
+            and sharing food can make a difference.
+            Join us in reducing food waste and
+            helping people in need.
+        </p>
+
+        <a href="donate.html" class="btn">
+            Donate Food ❤️
+        </a>
+    </div>
+</section>
+
+<!-- ABOUT US -->
+<section class="container">
+
+    <div class="about">
+
+        <img
+        src="https://images.unsplash.com/photo-1606787366850-de6330128bfc?w=1000"
+        alt="Fresh food">
+
+        <div>
+            <h2>Who We Are</h2>
+
+            <p>
+                FoodShare is a food donation platform
+                that connects people who have extra
+                food with people who need it.
+            </p>
+
+            <p>
+                Our platform encourages people to
+                donate available food instead of
+                wasting it.
+            </p>
+
+            <p>
+                We aim to create a caring community
+                where sharing food becomes a simple
+                and meaningful activity.
+            </p>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- MISSION AND VISION -->
+<section class="container">
+
+    <div class="heading">
+        <h2>Our Mission & Vision</h2>
+        <p>Together we can make a positive difference.</p>
+    </div>
+
+    <div class="cards">
+
+        <div class="card">
+            <div class="icon">🎯</div>
+            <h3>Our Mission</h3>
+            <p>
+                To reduce food wastage and make food
+                donation easier by connecting donors
+                with people who need food.
+            </p>
+        </div>
+
+        <div class="card">
+            <div class="icon">🌍</div>
+            <h3>Our Vision</h3>
+            <p>
+                To create a world where food is
+                shared responsibly and everyone
+                gets an opportunity to receive help.
+            </p>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="works">
+
+    <div class="heading">
+        <h2>How FoodShare Works</h2>
+        <p>Simple steps to share food and happiness.</p>
+    </div>
+
+    <div class="work-grid">
+
+        <div class="work-card">
+            <img
+            src="https://images.unsplash.com/photo-1547592180-85f173990554?w=800"
+            alt="Food donation">
+
+            <h3>01. Donate Food</h3>
+            <p>
+                Share details of your available
+                food through our donation page.
+            </p>
+        </div>
+
+        <div class="work-card">
+            <img
+            src="https://images.unsplash.com/photo-1498837167922-ddd27525d352?w=800"
+            alt="Healthy food">
+
+            <h3>02. Find Food</h3>
+            <p>
+                Explore available food donations
+                on our platform.
+            </p>
+        </div>
+
+        <div class="work-card">
+            <img
+            src="https://images.unsplash.com/photo-1593113598332-cd288d649433?w=800"
+            alt="Food sharing">
+
+            <h3>03. Share Happiness</h3>
+            <p>
+                Help connect available food with
+                people who need it.
+            </p>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- WHY CHOOSE US -->
+<section class="container">
+
+    <div class="heading">
+        <h2>Why Choose FoodShare?</h2>
+        <p>Small steps can create a big change.</p>
+    </div>
+
+    <div class="why-grid">
+
+        <div class="why-card">
+            <span>🍱</span>
+            <h3>Easy Donation</h3>
+            <p>Simple food donation process.</p>
+        </div>
+
+        <div class="why-card">
+            <span>♻️</span>
+            <h3>Reduce Food Waste</h3>
+            <p>Encourage responsible food sharing.</p>
+        </div>
+
+        <div class="why-card">
+            <span>❤️</span>
+            <h3>Help People</h3>
+            <p>Support people in need.</p>
+        </div>
+
+        <div class="why-card">
+            <span>🤝</span>
+            <h3>Community Support</h3>
+            <p>Bring people together.</p>
+        </div>
+
+        <div class="why-card">
+            <span>🌱</span>
+            <h3>Awareness</h3>
+            <p>Spread awareness about food wastage.</p>
+        </div>
+
+        <div class="why-card">
+            <span>✨</span>
+            <h3>Spread Happiness</h3>
+            <p>Make kindness a daily habit.</p>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- OUR GOAL -->
+<section class="goal">
+    <h2>Our Goal</h2>
+
+    <p>
+        Our goal is to encourage food sharing,
+        reduce unnecessary food waste and
+        connect communities through kindness.
+        Every small contribution matters.
+    </p>
+</section>
+
+<!-- FOOTER -->
+<footer>
+    <h2>🌿 FoodShare</h2>
+    <p>Share Food, Spread Happiness ❤️ Maki ng adifference through food sharing</p>
+    <p>© 2026 FoodShare. All Rights Reserved.</p>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>FoodShare | Our Services</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f4f8f1;
+    color: #333;
+}
+
+/* NAVBAR */
+
+nav {
+    background: rgb(236, 252, 233);
+    padding: 20px 6%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    box-shadow: 0 3px 12px #00000012;
+    font-weight: bold;
+    font-size:18px;
+}
+
+.logo {
+    font-size: 35px;
+    font-weight: bold;
+    color: #141313;
+}
+
+nav a {
+    text-decoration: none;
+    color: #1a1a1a;
+    font-weight: bold;
+    margin-left: 20px;
+    transition: 0.3s;
+}
+
+nav a:hover {
+    color: #fb6940;
+}
+
+/* HERO */
+
+.hero {
+    min-height: 380px;
+    background:
+    linear-gradient(rgba(0,50,20,0.65),rgba(0,30,10,0.65)),
+    url("https://images.unsplash.com/photo-1547592180-85f173990554?w=1600");
+    background-size: cover;
+    background-position: center;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: white;
+    padding: 40px 20px;
+}
+
+.hero h1 {
+    font-size: 48px;
+    margin-bottom: 18px;
+}
+
+.hero p {
+    font-size: 19px;
+    line-height: 1.8;
+}
+
+/* INTRO */
+
+.intro {
+    text-align: center;
+    padding: 55px 20px 35px;
+}
+
+.intro h2 {
+    font-size: 34px;
+    color: #050505;
+    margin-bottom: 15px;
+}
+
+.intro p {
+    color: #151212;
+    line-height: 1.7;
+}
+
+/* SERVICE SECTION */
+
+.service-section {
+    padding: 45px 6%;
+}
+
+.service-heading {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.service-heading h2 {
+    color: #176b3a;
+    font-size: 30px;
+    margin-bottom: 12px;
+}
+
+.service-heading p {
+    color: #0b0b0b;
+    line-height: 1.7;
+}
+
+/* PHOTO GALLERY */
+
+.gallery {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 15px;
+}
+
+.gallery img {
+    width: 100%;
+    height: 350px;
+    object-fit: cover;
+    border-radius: 12px;
+    transition: 0.4s;
+    box-shadow: 0 4px 12px #00000015;
+}
+
+.gallery img:hover {
+    transform: scale(1.05);
+    box-shadow: 0 8px 18px #16804440;
+}
+
+/* SERVICE BACKGROUND */
+
+.service-section:nth-of-type(even) {
+    background: #eaf5e7;
+}
+
+/* DESCRIPTION */
+
+.description {
+    text-align: center;
+    max-width: 850px;
+    margin: 25px auto 0;
+    line-height: 1.8;
+    color: #050303;
+    font-size: 16px;
+}
+
+/* GOAL */
+
+.goal {
+    text-align: center;
+    background: white;
+    padding: 65px 20px;
+}
+
+.goal h2 {
+    color: #176b3a;
+    font-size: 34px;
+    margin-bottom: 18px;
+}
+
+.goal p {
+    max-width: 750px;
+    margin: auto;
+    line-height: 1.9;
+    color: #0b0b0b;
+}
+
+/* FOOTER */
+
+footer {
+    background: #176b3a;
+    color: white;
+    text-align: center;
+    padding: 25px;
+    line-height: 1.8;
+}
+
+/* RESPONSIVE */
+
+@media(max-width: 1000px) {
+    .gallery {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+@media(max-width: 600px) {
+    nav {
+        flex-direction: column;
+        gap: 18px;
+    }
+
+    nav a {
+        margin: 6px;
+        display: inline-block;
+    }
+
+    .gallery {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .gallery img {
+        height: 145px;
+    }
+
+    .hero h1 {
+        font-size: 34px;
+    }
+
+    .service-heading h2 {
+        font-size: 25px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+
+<nav>
+    <div class="logo"> 🍲 FoodShare</div>
+
+    <div>
+        <a href="website.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="services.html">Services</a>
+        <a href="contact.html">Contact Us</a>
+    </div>
+</nav>
+
+<!-- HERO -->
+
+<section class="hero">
+    <div>
+        <h1><u>Our Services</u></h1>
+
+        <p>
+            Share Food, Spread Happiness.<br>
+            Together We Can Make A Difference.
+        </p>
+    </div>
+</section>
+
+<!-- INTRO -->
+
+<section class="intro">
+    <h2><u>Our FoodShare Services</u></h2>
+
+    <p>
+        Discover how FoodShare helps people share food,
+        support communities and reduce food waste.
+    </p>
+</section>
+
+
+<!-- SERVICE 1 -->
+
+<section class="service-section">
+
+    <div class="service-heading">
+        <h2>01. 🍱 Food Donation</h2>
+
+        <p>Share your extra food with people who need it.</p>
+    </div>
+
+    <div class="gallery">
+
+        <img src="https://images.unsplash.com/photo-1593113598332-cd288d649433?w=600" alt="Food donation">
+
+        <img src="https://images.unsplash.com/photo-1547592180-85f173990554?w=600" alt="Prepared food">
+
+        <img src="https://images.unsplash.com/photo-1606787366850-de6330128bfc?w=600" alt="Food preparation">
+
+        <img src="https://images.unsplash.com/photo-1543353071-873f17a7a088?w=600" alt="Healthy meal">
+
+        <img src="https://images.unsplash.com/photo-1498837167922-ddd27525d352?w=600" alt="Fresh food">
+
+    </div>
+
+    <p class="description">
+        FoodShare allows people to donate extra food by
+        submitting their name, contact number, food details
+        and location through our website.
+    </p>
+
+</section>
+
+
+<!-- SERVICE 2 -->
+
+<section class="service-section">
+
+    <div class="service-heading">
+        <h2>02. 🔎 Find Available Food</h2>
+
+        <p>Find available food donations in one place.</p>
+    </div>
+
+    <div class="gallery">
+
+        <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=600" alt="Available food">
+
+        <img src="https://images.unsplash.com/photo-1498837167922-ddd27525d352?w=600" alt="Fresh vegetables">
+
+        <img src="https://images.unsplash.com/photo-1547592180-85f173990554?w=600" alt="Food meals">
+
+        <img src="https://images.unsplash.com/photo-1543353071-873f17a7a088?w=600" alt="Prepared meal">
+
+        <img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=600" alt="Healthy food">
+
+    </div>
+
+    <p class="description">
+        People who need food can visit the Find Food page,
+        view available donation details and contact the donor
+        to arrange food collection.
+    </p>
+
+</section>
+
+
+<!-- SERVICE 3 -->
+
+<section class="service-section">
+
+    <div class="service-heading">
+        <h2>03. 📋 Check Donation Status</h2>
+
+        <p>Stay updated about your food donation.</p>
+    </div>
+
+    <div class="gallery">
+
+        <img src="https://images.unsplash.com/photo-1450101499163-c8848c66ca85?w=600" alt="Donation documents">
+
+        <img src="https://images.unsplash.com/photo-1554224155-6726b3ff858f?w=600" alt="Records">
+
+        <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=600" alt="Laptop">
+
+        <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=600" alt="Data tracking">
+
+        <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=600" alt="Computer work">
+
+    </div>
+
+    <p class="description">
+        Donors can enter their registered contact number
+        to view their donation details and check the
+        current status of their donation.
+    </p>
+
+</section>
+
+
+<!-- SERVICE 4 -->
+
+<section class="service-section">
+
+    <div class="service-heading">
+        <h2>04. 👨‍💻 Admin Management</h2>
+
+        <p>Manage food donations through the admin panel.</p>
+    </div>
+
+    <div class="gallery">
+
+        <img src="https://images.unsplash.com/photo-1556761175-b413da4baf72?w=600" alt="Admin work">
+
+        <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=600" alt="Dashboard">
+
+        <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=600" alt="Computer management">
+
+        <img src="https://images.unsplash.com/photo-1553877522-43269d4ea984?w=600" alt="Team work">
+
+        <img src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?w=600" alt="Office work">
+
+    </div>
+
+    <p class="description">
+        The administrator can view donation records,
+        check donor information and manage donation
+        status through the admin dashboard.
+    </p>
+
+</section>
+
+
+<!-- SERVICE 5 -->
+
+<section class="service-section">
+
+    <div class="service-heading">
+        <h2>05. ❤️ Community Support</h2>
+
+        <p>Building a caring community through food sharing.</p>
+    </div>
+
+    <div class="gallery">
+
+        <img src="https://images.unsplash.com/photo-1469571486292-0ba58a3f068b?w=600" alt="Community support">
+
+        <img src="https://images.unsplash.com/photo-1532629345422-7515f3d16bb6?w=600" alt="Helping people">
+
+        <img src="https://images.unsplash.com/photo-1593113598332-cd288d649433?w=600" alt="Food volunteers">
+
+        <img src="https://images.unsplash.com/photo-1559027615-cd4628902d4a?w=600" alt="Community volunteering">
+
+        <img src="https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?w=600" alt="Community care">
+
+    </div>
+
+    <p class="description">
+        FoodShare encourages people to help one another
+        and create a supportive community by sharing
+        available food with people in need.
+    </p>
+
+</section>
+
+
+<!-- SERVICE 6 -->
+
+<section class="service-section">
+
+    <div class="service-heading">
+        <h2>06. 🌱 Reduce Food Waste</h2>
+
+        <p>Promote responsible food sharing and reduce waste.</p>
+    </div>
+
+    <div class="gallery">
+
+        <img src="https://images.unsplash.com/photo-1509440159596-0249088772ff?w=600" alt="Fresh bread">
+
+        <img src="https://images.unsplash.com/photo-1540420773420-3366772f4999?w=600" alt="Fresh vegetables">
+
+        <img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=600" alt="Healthy food">
+
+        <img src="https://images.unsplash.com/photo-1498837167922-ddd27525d352?w=600" alt="Fresh produce">
+
+        <img src="https://images.unsplash.com/photo-1547592180-85f173990554?w=600" alt="Prepared food">
+
+    </div>
+
+    <p class="description">
+        FoodShare promotes the proper use of extra food
+        by encouraging people to share it instead of
+        allowing it to go to waste.
+    </p>
+
+</section>
+
+
+<!-- OUR GOAL -->
+
+<section class="goal">
+
+    <h2>Our Goal</h2>
+
+    <p>
+        Our goal is to connect food donors with people
+        who need food, reduce food wastage and build
+        a caring community.
+
+        Together, let's share food and spread happiness!
+    </p>
+
+</section>
+
+
+<!-- FOOTER -->
+
+<footer>
+
+    <h3>🍃 FoodShare</h3>
+
+    <p>Share Food, Spread Happiness</p>
+
+    <p>© 2026 FoodShare. All Rights Reserved.</p>
+
+</footer>
+
+</body>
+</html>

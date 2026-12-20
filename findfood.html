@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Find Food - FoodShare</title>
+    <style>
+        body { font-family: Arial; background: #f4f8f1; margin: 0; }
+        .header { background: white; padding: 15px; }
+        .header a { text-decoration: none; color: #287a3c; font-weight: bold; }
+        .container { width: 85%; max-width: 550px; margin: 30px auto; background: white; padding: 30px; border-radius: 15px; text-align: center; }
+        h1 { color: #287a3c; }
+        input { width: 90%; padding: 12px; margin: 10px 0; border: 1px solid #ccc; border-radius: 6px; }
+        button { background: #287a3c; color: white; padding: 12px 25px; border: none; border-radius: 6px; cursor: pointer; }
+        .food-card { background: #e1f3df; padding: 15px; margin-top: 15px; border-radius: 10px; text-align: left; }
+    </style>
+</head>
+<body>
+<div class="header"><a href="website.html">← Back to Home</a></div>
+<div class="container">
+    <h1>Find Food 🍱</h1>
+    <p>Find available food near your location.</p>
+    <input type="text" id="village" placeholder="Enter your Village / City">
+    <br><br>
+    <button onclick="searchFood()">Search Food</button>
+    <div id="result"></div>
+</div>
+<script>
+function getAllFoods() {
+    let defaultFoods = [
+        { food: "Masala Dose", qty: 10, location: "Dasarahalli", contact: "9876543210" },
+        { food: "Pani Puri", qty: 20, location: "Dasarahalli", contact: "9876543211" }
+    ];
+    let donated = JSON.parse(localStorage.getItem("donatedFoods") || "[]");
+    return [...defaultFoods, ...donated];
+}
+function searchFood() {
+    let village = document.getElementById("village").value.toLowerCase().trim();
+    let result = document.getElementById("result");
+    if (!village) { result.innerHTML = "<p>Please enter your Village / City.</p>"; return; }
+    let allFoods = getAllFoods();
+    let found = allFoods.filter(f => {
+        let loc = f.location.toLowerCase();
+        return loc.includes(village) || village.includes(loc) || village.split(" ").some(w => w.length > 3 && loc.includes(w));
+    });
+    if (found.length === 0) {
+        result.innerHTML = "<p>No food available in this location.</p>";
+    } else {
+        result.innerHTML = "<h3>Available Food 🎉</h3>";
+        found.forEach(food => {
+            result.innerHTML += `<div class="food-card"><h3>${food.food}</h3><p>Quantity: ${food.qty}</p><p>Location: ${food.location}</p><p>Contact: ${food.contact}</p></div>`;
+        });
+    }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact Us | FoodShare</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #f4f8f1;
+    color: #333;
+}
+
+/* Navigation */
+nav {
+    background: rgb(229, 249, 226);
+    padding: 20px 6%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    box-shadow: 0 3px 12px #00000010;
+}
+
+.logo {
+    font-size: 35px;
+    font-weight: bold;
+    color: #0a0a0a;
+}
+
+nav a {
+    text-decoration: none;
+    color: #333;
+    margin-left:18px;
+    font-size: 18px;
+    font-weight: bold;
+}
+
+nav a:hover {
+    color: #f35e2c;
+}
+
+/* Hero */
+.hero {
+    min-height: 350px;
+    background:
+    linear-gradient(90deg, rgba(10,65,35,.85), rgba(10,65,35,.25)),
+    url("https://images.unsplash.com/photo-1547592180-85f173990554?w=1600");
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    align-items: center;
+    padding: 55px 9%;
+    color: white;
+}
+
+.hero-content {
+    max-width: 650px;
+}
+
+.hero h1 {
+    font-size: 52px;
+    margin-bottom: 18px;
+}
+
+.hero p {
+    font-size: 18px;
+    line-height: 1.8;
+}
+
+/* Main heading */
+.heading {
+    text-align: center;
+    padding: 65px 20px 25px;
+}
+
+.heading h2 {
+    font-size: 35px;
+    color: #168044;
+    margin-bottom: 12px;
+}
+
+.heading p {
+    color: #777;
+    line-height: 1.7;
+}
+
+/* Contact cards */
+.cards {
+    max-width: 1150px;
+    margin: 30px auto 55px;
+    padding: 0 20px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.card {
+    background: white;
+    text-align: center;
+    padding: 35px 20px;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px #0000000c;
+    transition: .3s;
+}
+
+.card:hover {
+    transform: translateY(-7px);
+}
+
+.card .icon {
+    width: 65px;
+    height: 65px;
+    background: #e1f3df;
+    color: #168044;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 28px;
+    margin: 0 auto 18px;
+}
+
+.card h3 {
+    color: #168044;
+    margin-bottom: 12px;
+    font-size: 20px;
+}
+
+.card p {
+    color: #666;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+/* Contact form section */
+.contact-section {
+    max-width: 1150px;
+    margin: 30px auto 75px;
+    padding: 20px;
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 35px;
+    align-items: stretch;
+}
+
+.left-image {
+    border-radius: 18px;
+    overflow: hidden;
+    min-height: 520px;
+    position: relative;
+}
+
+.left-image img {
+    width: 100%;
+    height: 100%;
+    min-height: 520px;
+    object-fit: cover;
+}
+
+.form-box {
+    background: white;
+    padding: 40px;
+    border-radius: 18px;
+    box-shadow: 0 5px 25px #0000000c;
+}
+
+.form-box h2 {
+    font-size: 30px;
+    color: #168044;
+    margin-bottom: 12px;
+}
+
+.form-box .subtitle {
+    color: #777;
+    margin-bottom: 30px;
+    line-height: 1.6;
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+}
+
+label {
+    display: block;
+    font-weight: bold;
+    font-size: 14px;
+    margin-bottom: 9px;
+    color: #444;
+}
+
+input, textarea {
+    width: 100%;
+    padding: 15px;
+    border: 1px solid #dce5dc;
+    border-radius: 8px;
+    outline: none;
+    margin-bottom: 20px;
+    font-size: 14px;
+    background: #fbfdfb;
+}
+
+input:focus, textarea:focus {
+    border-color: #168044;
+}
+
+textarea {
+    height: 140px;
+    resize: vertical;
+}
+
+button {
+    background: #168044;
+    color: white;
+    padding: 16px 35px;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: .3s;
+}
+
+button:hover {
+    background: #0e6233;
+    transform: translateY(-2px);
+}
+
+#message {
+    margin-top: 15px;
+    color: #168044;
+    font-weight: bold;
+    line-height: 1.5;
+}
+
+
+@media(max-width: 800px) {
+    .hero h1 {
+        font-size: 38px;
+    }
+
+    .cards {
+        grid-template-columns: 1fr;
+    }
+
+    .contact-section {
+        grid-template-columns: 1fr;
+    }
+
+    .left-image,
+    .left-image img {
+        min-height: 300px;
+        height: 300px;
+    }
+
+    .form-row {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+
+    .form-box {
+        padding: 25px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- Navigation -->
+<nav>
+    <div class="logo"> 🍲 FoodShare</div>
+
+    <div>
+        <a href="website.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="services.html">Services</a>
+        <a href="contact.html">Contact Us</a>
+    </div>
+</nav>
+
+<!-- Hero -->
+<section class="hero">
+    <div class="hero-content">
+        <h1>Contact Us</h1>
+        <p>
+            We would love to hear from you!
+            Have questions, suggestions or need help?
+            Get in touch with the FoodShare team.
+        </p>
+    </div>
+</section>
+
+<!-- Contact heading -->
+<section class="heading">
+    <h2>Get In Touch With Us</h2>
+    <p>
+        Your thoughts and feedback are important to us.
+        Connect with us and be part of our mission.
+    </p>
+</section>
+
+<!-- Contact cards -->
+<section class="cards">
+
+    <div class="card">
+        <div class="icon">📧</div>
+        <h3>Email Us</h3>
+        <p>foodshare@gmail.com</p>
+    </div>
+
+    <div class="card">
+        <div class="icon">📞</div>
+        <h3>Call Us</h3>
+        <p>+91 12345 67890</p>
+    </div>
+
+    <div class="card">
+        <div class="icon">📍</div>
+        <h3>Our Location</h3>
+        <p>Karnataka, India</p>
+    </div>
+
+</section>
+
+<!-- Form section -->
+<section class="contact-section">
+
+    <div class="left-image">
+        <img src="https://images.unsplash.com/photo-1543353071-873f17a7a088?w=900"
+        alt="Healthy food sharing">
+    </div>
+
+    <div class="form-box">
+
+        <h2>Send Us A Message</h2>
+
+        <p class="subtitle">
+            Fill out the form below.
+            We appreciate your message and feedback.
+        </p>
+
+        <form id="contactForm">
+
+            <div class="form-row">
+                <div>
+                    <label>Full Name</label>
+                    <input type="text" placeholder="Enter your name" required>
+                </div>
+
+                <div>
+                    <label>Email Address</label>
+                    <input type="email" placeholder="Enter your email" required>
+                </div>
+            </div>
+
+            <label>Phone Number</label>
+            <input type="tel" placeholder="Enter your phone number">
+
+            <label>Subject</label>
+            <input type="text" placeholder="Enter subject" required>
+
+            <label>Your Message</label>
+            <textarea placeholder="Write your message here..." required></textarea>
+
+            <button type="submit">Send Message →</button>
+
+            <p id="message"></p>
+
+        </form>
+
+    </div>
+
+</section>
+
+
+<script>
+document.getElementById("contactForm")
+.addEventListener("submit", function(e) {
+
+    e.preventDefault();
+
+    document.getElementById("message").innerText =
+    "Thank you! Your message has been submitted successfully.";
+
+    this.reset();
+});
+</script>
+
+</body>
+</html>
